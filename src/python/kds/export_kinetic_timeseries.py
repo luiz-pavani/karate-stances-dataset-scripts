@@ -4,8 +4,9 @@ For each acquired trial (subject × base × trial), write one CSV
 containing the unprocessed force-platform records of both Bertec 3 and
 Bertec 4 platforms, side-by-side at the native 1000 Hz sampling. No
 filtering, no platform combination, no descriptors, no demographic
-metadata. The COP coordinates are released in the laboratory frame as
-exported by Qualisys QTM.
+metadata. Forces (N), moments (N·m, about the plate centre) and COP
+coordinates (mm) are released in the laboratory frame as exported by
+Qualisys QTM.
 
 Output layout:
     <output_dir>/
@@ -37,9 +38,9 @@ PLATE_COLS = [
     ("Fx_N", "force", 0),
     ("Fy_N", "force", 1),
     ("Fz_N", "force", 2),
-    ("Mx_Nmm", "moment", 0),
-    ("My_Nmm", "moment", 1),
-    ("Mz_Nmm", "moment", 2),
+    ("Mx_Nm", "moment", 0),
+    ("My_Nm", "moment", 1),
+    ("Mz_Nm", "moment", 2),
     ("COPx_mm", "cop", 0),
     ("COPy_mm", "cop", 1),
     ("COPz_mm", "cop", 2),

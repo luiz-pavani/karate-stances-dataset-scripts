@@ -18,7 +18,7 @@ Synchronised markerless three-dimensional kinematic and dual-force-platform kine
 | `KOK` | posteriorised | *kōkutsu-dachi* | *neko-ashi-dachi* |
 | `KIB` | lateralised | *kiba-dachi* | *shiko-dachi* |
 
-Acquisition was conducted in the Porto Biomechanics Laboratory (LABIOMEP) using 8 Qualisys Oqus cameras (180 Hz, markerless Theia3D v2024.1.24 reconstruction, 19-segment biomechanical model) and two Bertec FP4060-15 force platforms (1000 Hz, lab-frame). 192 trials are released (180 dynamic + 12 STATIC reference; 9 of the 12 STATIC trials have both a kinematic and a kinetic record, 3 have a kinetic record only).
+Acquisition was conducted in the Porto Biomechanics Laboratory (LABIOMEP) using eight Qualisys Miqus Video cameras (180 Hz, markerless Theia3D v2024.1.24 reconstruction, 19-segment biomechanical model) and two Bertec FP6090-15 force platforms (900 × 600 mm; 1000 Hz, lab-frame). 192 trials are released (180 dynamic + 12 STATIC reference; 9 of the 12 STATIC trials have both a kinematic and a kinetic record, 3 have a kinetic record only).
 
 ### Coordinate frame and anatomical axes
 
@@ -29,6 +29,8 @@ All time-series are expressed in the laboratory frame (X, Y horizontal; Z vertic
 *Correction note (v4):* in versions 1–3, the `time_s` column of two per-trial kinetic CSVs started at 0 instead of the true record start, shifting them relative to the kinematic stream: `ID006 KIB T4` (by 2.30 s) and `ID007 KIB T5` (by 3.60 s). Version 4 corrects these two files. It also corrects the procedure report (see the repository `CHANGELOG.md`, entry 0.6.1). The force, moment and COP values and the raw archives are unchanged.
 
 *Correction note (v5):* versions 1–4 of the kinetic `README.md` and of `protocol.md` stated that the front foot stood on force platform 3 (FP3) and the rear foot on FP4 in `ZEN` and `KOK`. The reverse is true: **FP3 carries the rear foot and FP4 the front foot** (verified in all 113 `ZEN`/`KOK` trials with both platforms loaded; see the repository `CHANGELOG.md`, entry 0.6.2). Version 5 changes documentation only (these two documents, the changelog and this README); every data file is unchanged.
+
+*Correction note (v7):* in versions 1–6, the six moment columns of the per-trial kinetic CSVs were named `FP3_Mx_Nmm` … `FP4_Mz_Nmm` and documented as free moments in N·mm in the plate frame. They are in fact the **moment of the ground reaction about each plate's geometric centre, in N·m, in the laboratory frame**, as exported by Qualisys QTM (verified in all 367 loaded platform records: `M = (COP − plate centre) × F`, plus the free moment in `Mz`). Version 7 renames the columns to `FP3_Mx_Nm` … `FP4_Mz_Nm` and corrects the description; every numerical value is unchanged. Version 7 also corrects three statements of the documentation: the force platforms are two Bertec FP6090-15 (900 × 600 mm, the plate size recorded in every raw force file), not FP4060-15; the eight cameras are Qualisys Miqus Video cameras, not Oqus; and the five single-platform trials lack a record because of an acquisition or export failure, not because a foot was off the platform (see the repository `CHANGELOG.md`, entry 0.6.3).
 
 ## 2. Files released on Figshare
 
@@ -62,11 +64,11 @@ Joints: `hip_right`, `hip_left`, `knee_right`, `knee_left`, `ankle_right`, `ankl
 
 ### 5.2 Kinetic per-trial CSV (`KDS_kinetic_timeseries/*_kinetics.csv`)
 
-20 columns: 2 identifying (`frame`, `time_s`) + 9 per Bertec platform (`FP3_*` and `FP4_*`): forces `Fx`, `Fy`, `Fz` (N); free moments `Mx`, `My`, `Mz` (N·mm) about each plate centre; centre-of-pressure `COPx`, `COPy`, `COPz` (mm) in the laboratory frame. Bertec sign convention: a participant standing on a plate produces a negative `Fz`. Absent-plate columns (5 single-platform trials) are filled with `NaN`s; the QC report flags these per trial. Three dynamic records start after the trial origin, and `time_s` keeps that origin: `ID003 KIB T1` (7750 samples, from t = 1.25 s), `ID006 KIB T4` (6700, from t = 2.30 s), and `ID007 KIB T5` (5400, from t = 3.60 s).
+20 columns: 2 identifying (`frame`, `time_s`) + 9 per Bertec platform (`FP3_*` and `FP4_*`): forces `Fx`, `Fy`, `Fz` (N); moments `Mx`, `My`, `Mz` (N·m; columns `*_Mx_Nm`, `*_My_Nm`, `*_Mz_Nm`) of the ground reaction about each plate centre; centre-of-pressure `COPx`, `COPy`, `COPz` (mm); all in the laboratory frame. Bertec sign convention: a participant standing on a plate produces a negative `Fz`. Absent-plate columns (5 single-platform trials) are filled with `NaN`s; the QC report flags these per trial. Three dynamic records start after the trial origin, and `time_s` keeps that origin: `ID003 KIB T1` (7750 samples, from t = 1.25 s), `ID006 KIB T4` (6700, from t = 2.30 s), and `ID007 KIB T5` (5400, from t = 3.60 s).
 
 ### 5.3 Auxiliary kinetic tables (within `KDS_kinetic_timeseries.zip`)
 
-- `kinetic_qc_report.csv` (192 rows × 12 cols): per-trial sample count, rate, duration, which platforms fired, source file names, and the `KUK` alias flag.
+- `kinetic_qc_report.csv` (192 rows × 12 cols): per-trial sample count, rate, duration, which platforms have a record, source file names, and the `KUK` alias flag.
 - `kinetic_plate_corners.csv` (1 516 rows × 7 cols): the four lab-frame corner coordinates of each plate per trial, written by Qualisys QTM at acquisition time.
 
 ### 5.4 Analytic tables (`KDS_kinematic_analysis.zip`)
@@ -131,4 +133,4 @@ All participants were recruited in the Porto metropolitan karate community, prov
 
 ---
 
-*README updated for version 5 — 2026-11-24 (Figshare 32288943).*
+*README updated for version 7 — December 2026 (Figshare 32288943).*

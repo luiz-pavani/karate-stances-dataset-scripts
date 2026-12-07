@@ -17,8 +17,8 @@ This document summarises the protocol used to acquire the dataset. The authorita
 
 ## Equipment
 
-- **Force platforms**: two Bertec FP4060-15, 1000 Hz, flush with floor.
-- **Motion capture**: eight-camera Qualisys Oqus system, 180 Hz.
+- **Force platforms**: two Bertec FP6090-15 (900 × 600 mm; LABIOMEP platforms 3 and 4), 1000 Hz, flush with floor.
+- **Motion capture**: eight Qualisys Miqus Video cameras, 180 Hz.
 - **Markerless reconstruction**: Theia3D software (Theia Markerless Inc., Kingston, Ontario, Canada). Concurrent validity assessed by Kanko et al. (2021a, 2021b).
 - **Synchronisation**: hardware trigger between kinematic and kinetic streams.
 - **Analysis**: open Python pipeline (`src/python/kds/`).
@@ -62,7 +62,7 @@ The objective was to ensure that each participant executed the configuration tha
 ## Foot placement
 
 - Rear foot on FP3, front foot on FP4 (LABIOMEP installation numbering). Verified in all `ZEN`/`KOK` trials with both platforms loaded: the foot on FP3 is the posterior one along lab +Y, the direction of the punch.
-- For `KIB` (symmetric base), FP3/FP4 assignment is arbitrary and treated as left/right.
+- For `KIB` (symmetric base), no front/rear distinction applies: in all 60 `KIB` trials the right foot stood on FP3 and the left foot on FP4.
 - Inter-foot distance: each participant's preferred technical distance.
 - Foot orientation: by the stance convention of the participant's own style.
 

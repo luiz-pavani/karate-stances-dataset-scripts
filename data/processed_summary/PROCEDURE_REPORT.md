@@ -26,7 +26,7 @@ This document describes, step by step, how the raw kinematic data exported by Th
   └── Pipelines/                    Visual3D export scripts
   ```
 - **Inventory**: 189 trials (180 dynamic + 9 STATIC)
-- **Acquisition**: Porto Biomechanics Laboratory (LABIOMEP), 8-camera Qualisys Oqus + 2× Bertec FP4060-15
+- **Acquisition**: Porto Biomechanics Laboratory (LABIOMEP), 8 Qualisys Miqus Video cameras + 2× Bertec FP6090-15 (900 × 600 mm)
 - **Reconstruction software**: Theia3D v2024.1.24 (markerless)
 - **Sampling rate**: 180 Hz
 - **Trial duration**: 9.00 s exactly (1620 frames)

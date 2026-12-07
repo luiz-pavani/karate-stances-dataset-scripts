@@ -1,7 +1,8 @@
 """Load Bertec force-platform TSV files exported by Qualisys QTM.
 
 Each acquired trial yields one TSV per platform (Bertec 3 = rear foot,
-Bertec 4 = front foot in ZEN/KOK; arbitrary left/right in symmetric KIB).
+Bertec 4 = front foot in ZEN/KOK; right foot on Bertec 3 and left foot on
+Bertec 4 in all 60 trials of the symmetric KIB).
 The TSV carries a 26-line header with platform metadata (sampling rate,
 4 corner positions in the lab frame, plate length/width, offsets) followed
 by N rows of either 11 or 9 numeric columns sampled at 1000 Hz.
@@ -13,12 +14,13 @@ batch); both are handled here by counting columns at parse time:
         col 0: sample index (1..N)
         col 1: time (s)
         col 2-4: Fx, Fy, Fz (N)        — lab frame
-        col 5-7: Mx, My, Mz (N.mm)     — free moments about plate centre
+        col 5-7: Mx, My, Mz (N.m)      — moment of the ground reaction about
+                                         the plate centre, lab frame
         col 8-10: COPx, COPy, COPz (mm) — centre of pressure in lab frame
 
     9-column variant (subjects ID005-ID014):
         col 0-2: Fx, Fy, Fz (N)        — lab frame
-        col 3-5: Mx, My, Mz (N.mm)
+        col 3-5: Mx, My, Mz (N.m)
         col 6-8: COPx, COPy, COPz (mm)
         (sample index and time are not stored; reconstructed as
          (FIRST_SAMPLE - 1 + arange(N))/rate from the header fields)
@@ -55,7 +57,7 @@ class KineticTrial:
     n_samples: int              # 9000 for dynamic, variable for STATIC
     time: np.ndarray            # (n_samples,) seconds
     force: np.ndarray           # (3, n_samples) Fx, Fy, Fz in N
-    moment: np.ndarray          # (3, n_samples) Mx, My, Mz in N·mm
+    moment: np.ndarray          # (3, n_samples) Mx, My, Mz in N·m (lab frame, about plate centre)
     cop: np.ndarray             # (3, n_samples) COPx, COPy, COPz in mm (lab frame)
     corners_mm: np.ndarray      # (4, 3) plate corners in lab frame, mm
     plate_name: str             # e.g. 'BERTEC 3'

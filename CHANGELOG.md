@@ -4,6 +4,19 @@ All notable changes to this repository will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.3] — 2026-12-07
+
+### Changed
+- **Moment columns of the per-trial kinetic CSVs renamed (`kds.export_kinetic_timeseries`).** `FP3_Mx_Nmm`, `FP3_My_Nmm`, `FP3_Mz_Nmm` and the same three for FP4 are now `FP3_Mx_Nm`, `FP3_My_Nm`, `FP3_Mz_Nm` (and FP4). The values were always in N·m; the `_Nmm` suffix was wrong. Every numerical value is unchanged (the 192 released CSVs differ from the previous release in the header line only). Code that reads these columns by name must be updated.
+
+### Corrected (documentation)
+- **Force-platform moments.** The kinetic `README.md`, `README_DATASET.md` and the `kds.loader_kinetic` docstring described the moment vector as the free moment about the plate centre, in N·mm, in the plate frame. It is the moment of the ground reaction about the plate's geometric centre at the plate surface, in N·m, in the laboratory frame, as exported by Qualisys QTM: in all 367 loaded platform records `M = (COP − plate centre) × F` reproduces `Mx` and `My` (largest residuals 0.04 and 0.27 N·m), and `Mz` adds the free (vertical) moment.
+- **Force-platform model.** The two platforms (LABIOMEP platforms 3 and 4) are Bertec FP6090-15, 900 × 600 mm, as recorded in the `FORCE_PLATE_LENGTH`/`FORCE_PLATE_WIDTH` fields of every raw TSV file; the documentation said FP4060-15 (a 400 × 600 mm plate).
+- **Cameras.** The eight cameras of the markerless system are Qualisys Miqus Video cameras; the documentation said Oqus (the laboratory's marker-based cameras).
+- **Single-platform trials.** The kinetic `README.md` said that in the five single-platform trials the other foot was marginally on, or off, the platform. The kinematic record places that foot on the platform, and the recorded platform carries only 14–52 % of body weight, as in the participant's other repetitions; the missing record is an acquisition or export failure.
+- **`KIB` foot placement.** In all 60 `KIB` trials the right foot stood on FP3 and the left foot on FP4; the documentation called the assignment arbitrary.
+- **Body mass.** Body mass and stature were measured in the laboratory; the 0.4.0 entry below calls the body mass "declared".
+
 ## [0.6.2] — 2026-11-24
 
 ### Corrected (documentation)

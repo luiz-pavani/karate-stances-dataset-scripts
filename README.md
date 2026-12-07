@@ -10,7 +10,7 @@ Processing and analysis scripts for the dataset *A Biomechanical Dataset of Fund
 
 The dataset is openly available at Figshare under the DOI [10.6084/m9.figshare.32288943](https://doi.org/10.6084/m9.figshare.32288943) and a CC0 1.0 Universal public-domain dedication (version 1 was released under CC-BY 4.0).
 
-It contains synchronised force-platform (two Bertec FP4060-15, 1000 Hz) and markerless motion-capture (Qualisys Oqus, 180 Hz; Theia3D reconstruction) recordings of twelve trained karateka executing five 9-second *gyaku-tsuki* trials from each of three fundamental stances:
+It contains synchronised force-platform (two Bertec FP6090-15, 900 × 600 mm, 1000 Hz) and markerless motion-capture (eight Qualisys Miqus Video cameras, 180 Hz; Theia3D reconstruction) recordings of twelve trained karateka executing five 9-second *gyaku-tsuki* trials from each of three fundamental stances:
 
 | Code | Base | Shōtōkan name | Naha-te equivalent |
 |---|---|---|---|
@@ -88,7 +88,7 @@ angles of the 12 ISB joints × 3 axes (deg). 180 dynamic trials carry
 ### Per-trial raw time-series export — kinetic
 
 The matched force-platform records are released as raw, unfiltered
-1000 Hz signals from the two Bertec FP4060-15 platforms:
+1000 Hz signals from the two Bertec FP6090-15 platforms:
 
 ```
 $ python -m kds.export_kinetic_timeseries \
@@ -97,8 +97,8 @@ $ python -m kds.export_kinetic_timeseries \
 ```
 
 Each CSV has 20 columns: `frame`, `time_s`, and a 9-column block per
-platform (`FP3_Fx_N`, `FP3_Fy_N`, `FP3_Fz_N`, `FP3_Mx_Nmm`, `FP3_My_Nmm`,
-`FP3_Mz_Nmm`, `FP3_COPx_mm`, `FP3_COPy_mm`, `FP3_COPz_mm` plus the same
+platform (`FP3_Fx_N`, `FP3_Fy_N`, `FP3_Fz_N`, `FP3_Mx_Nm`, `FP3_My_Nm`,
+`FP3_Mz_Nm`, `FP3_COPx_mm`, `FP3_COPy_mm`, `FP3_COPz_mm` plus the same
 six for FP4). 180 dynamic trials at 9 000 frames each; 12 STATIC
 references under `static/`. **No filtering, no platform combination, no
 descriptor extraction.** Force, moment, and COP are released exactly as
